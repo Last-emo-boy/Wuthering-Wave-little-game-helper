@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>10×8 染色求解器（步数≤4）</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>10×8 染色求解器</h1>
+      <p>颜色：蓝 1、红 2、黄 3、绿 4、黑 0（不可染色）。在步数 ≤ 4 内把非黑格全部染成目标色。</p>
+    </header>
+
+    <main>
+      <section class="board-section">
+        <div class="board-grid">
+          <div class="axis axis-top" id="axisTop" aria-hidden="true"></div>
+          <div class="axis axis-left" id="axisLeft" aria-hidden="true"></div>
+          <div class="axis axis-right" id="axisRight" aria-hidden="true"></div>
+          <div class="axis axis-bottom" id="axisBottom" aria-hidden="true"></div>
+          <div id="board" class="board" aria-label="10×8 棋盘（带刻度轴）"></div>
+        </div>
+        <div class="board-meta">坐标：列 1–10，行 1–8；尺寸：宽 10 × 高 8</div>
+      </section>
+
+      <section class="controls-section">
+        <div class="palette">
+          <div class="palette-title">调色板 / 绘制颜色</div>
+          <div class="palette-row">
+            <button class="swatch color-0" data-color="0" title="黑色 0（不可染）"></button>
+            <button class="swatch color-1" data-color="1" title="蓝色 1"></button>
+            <button class="swatch color-2" data-color="2" title="红色 2"></button>
+            <button class="swatch color-3" data-color="3" title="黄色 3"></button>
+            <button class="swatch color-4" data-color="4" title="绿色 4"></button>
+          </div>
+          <div class="palette-hint">点击棋盘格以设置为选中的颜色。</div>
+          <ul class="legend">
+            <li><span class="legend-box color-1"></span> 蓝色 (1)</li>
+            <li><span class="legend-box color-2"></span> 红色 (2)</li>
+            <li><span class="legend-box color-3"></span> 黄色 (3)</li>
+            <li><span class="legend-box color-4"></span> 绿色 (4)</li>
+            <li><span class="legend-box color-0"></span> 黑色 (0，不可染)</li>
+          </ul>
+        </div>
+
+        <div class="options">
+          <label>
+            目标颜色：
+            <select id="targetColor">
+              <option value="1">蓝色 1</option>
+              <option value="2" selected>红色 2</option>
+              <option value="3">黄色 3</option>
+              <option value="4">绿色 4</option>
+            </select>
+          </label>
+          <label>
+            最大步数：
+            <input id="maxSteps" type="number" min="1" max="8" value="4" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="solveBtn" class="primary">开始求解</button>
+          <button id="stepPlayBtn" disabled>播放解</button>
+          <button id="clearBtn">清空</button>
+          <button id="sampleBtn">载入示例</button>
+          <button id="stopBtn" disabled>停止</button>
+        </div>
+
+        <div class="io">
+          <details>
+            <summary>文本导入/导出（可选）</summary>
+            <div class="io-grid">
+              <textarea id="boardText" rows="10" placeholder="粘贴 8 行，每行 10 个数字（0~4），空格分隔"></textarea>
+              <div class="io-buttons">
+                <button id="importBtn">导入到棋盘</button>
+                <button id="exportBtn">从棋盘导出</button>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="result" id="result"></div>
+  <div class="progress" id="progress" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      <small>基于 BFS 搜索（按连通色块为单位枚举），仅在步数 ≤ 最大步数内寻找可行解。</small>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
